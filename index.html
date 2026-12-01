@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미니멀 네온 타워 디펜스</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="hud">
+      <div class="hud-title">
+        <span class="neon-dot"></span>
+        <h1>NEON TOWER DEFENSE</h1>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">WAVE</span>
+          <span id="wave-display" class="stat-value cyan">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LIVES</span>
+          <span id="lives-display" class="stat-value magenta">20</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">GOLD</span>
+          <span id="gold-display" class="stat-value amber">150</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="speed-btn" class="neon-btn icon-btn" title="배속 전환">1x</button>
+        <button id="pause-btn" class="neon-btn icon-btn" title="일시정지">일시정지</button>
+        <button id="mute-btn" class="neon-btn icon-btn" title="음소거">🔊</button>
+        <button id="start-wave-btn" class="neon-btn">웨이브 시작</button>
+      </div>
+    </header>
+
+    <main class="canvas-container">
+      <canvas id="game-canvas" width="800" height="560"></canvas>
+
+      <div id="turret-popup" class="turret-popup hidden">
+        <div class="popup-header">
+          <span id="popup-title">펄스 포탑 Lv.1</span>
+        </div>
+        <div class="popup-actions">
+          <button id="upgrade-btn" class="popup-btn upgrade-btn">업그레이드 (40G)</button>
+          <button id="sell-btn" class="popup-btn sell-btn">판매 (+35G)</button>
+        </div>
+      </div>
+
+      <div id="game-over-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2>GAME OVER</h2>
+          <p id="final-wave-text">도달 웨이브: 0</p>
+          <button id="restart-btn" class="neon-btn magenta-btn">다시 시작</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="turret-panel">
+      <button class="turret-card active" data-type="pulse">
+        <div class="turret-card-top">
+          <span class="turret-badge pulse"></span>
+          <strong>펄스 포탑</strong>
+          <span class="turret-cost">50G</span>
+        </div>
+        <p>단일 대상 빠른 연사 · 균형 잡힌 사거리</p>
+      </button>
+
+      <button class="turret-card" data-type="cannon">
+        <div class="turret-card-top">
+          <span class="turret-badge cannon"></span>
+          <strong>캐논 포탑</strong>
+          <span class="turret-cost">100G</span>
+        </div>
+        <p>느린 연사 · 착탄 지점 광역 스플래시</p>
+      </button>
+
+      <button class="turret-card" data-type="frost">
+        <div class="turret-card-top">
+          <span class="turret-badge frost"></span>
+          <strong>프로스트 포탑</strong>
+          <span class="turret-cost">80G</span>
+        </div>
+        <p>냉기 파동 · 주변 적 3초간 50% 감속</p>
+      </button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
